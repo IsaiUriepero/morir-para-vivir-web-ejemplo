@@ -1,0 +1,1386 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dracula">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Morir para Vivir — Libro de Coaching Motivacional</title>
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@4.12.14/dist/full.min.css" rel="stylesheet" type="text/css" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        playfair: ['Playfair Display', 'serif'],
+                        inter: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        bookYellow: {
+                            50: '#FFFDE7',
+                            100: '#FFF9C4',
+                            200: '#FFF176',
+                            300: '#FFEE58',
+                            400: '#FFD600',
+                            500: '#D4A843',
+                            600: '#C49A2A',
+                            700: '#B07C10',
+                            800: '#8B6008',
+                            900: '#5D4000',
+                        },
+                        bookDark: {
+                            50: '#E8E8E8',
+                            100: '#B0B0B0',
+                            200: '#808080',
+                            300: '#505050',
+                            400: '#2D2D2D',
+                            500: '#1A1A1A',
+                            600: '#121212',
+                            700: '#0D0D0D',
+                            800: '#080808',
+                            900: '#030303',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #0D0D0D;
+            color: #FFFFFF;
+            overflow-x: hidden;
+        }
+
+        /* Navbar */
+        .navbar-custom {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 1rem 2rem;
+            transition: all 0.4s ease;
+            background: transparent;
+        }
+
+        .navbar-custom.scrolled {
+            background: rgba(13, 13, 13, 0.95);
+            backdrop-filter: blur(20px);
+            box-shadow: 0 2px 30px rgba(0, 0, 0, 0.5);
+            padding: 0.5rem 2rem;
+        }
+
+        .navbar-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #D4A843;
+            text-decoration: none;
+            letter-spacing: 1px;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #D4A843;
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: #D4A843;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            gap: 5px;
+            z-index: 1001;
+        }
+
+        .hamburger span {
+            width: 28px;
+            height: 2px;
+            background: #D4A843;
+            transition: all 0.3s ease;
+        }
+
+        .hamburger.active span:nth-child(1) {
+            transform: rotate(45deg) translate(5px, 5px);
+        }
+
+        .hamburger.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .hamburger.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(5px, -5px);
+        }
+
+        .nav-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.6);
+            z-index: 998;
+        }
+
+        .nav-overlay.show {
+            display: block;
+        }
+
+        /* Hero */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            padding: 6rem 2rem 4rem;
+        }
+
+        .hero-particles {
+            position: absolute;
+            inset: 0;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .particle {
+            position: absolute;
+            width: 3px;
+            height: 3px;
+            background: #D4A843;
+            border-radius: 50%;
+            opacity: 0;
+            animation: floatParticle 8s infinite;
+        }
+
+        @keyframes floatParticle {
+            0% { opacity: 0; transform: translateY(100vh) scale(0); }
+            10% { opacity: 0.6; }
+            90% { opacity: 0.6; }
+            100% { opacity: 0; transform: translateY(-10vh) scale(1); }
+        }
+
+        .hero-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-text {
+            animation: fadeInUp 1s ease forwards;
+        }
+
+        .hero-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.8rem, 5.5vw, 5rem);
+            font-weight: 700;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-title .yellow {
+            color: #D4A843;
+        }
+
+        .hero-title .white-text {
+            color: #FFFFFF;
+        }
+
+        .hero-subtitle {
+            font-size: 1.15rem;
+            color: rgba(255, 255, 255, 0.6);
+            margin-bottom: 2rem;
+            max-width: 500px;
+            line-height: 1.8;
+        }
+
+        .hero-image-wrapper {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            animation: fadeInUp 1s ease 0.3s forwards;
+            opacity: 0;
+        }
+
+        .hero-image-wrapper::before {
+            content: '';
+            position: absolute;
+            width: 380px;
+            height: 380px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(212, 168, 67, 0.25) 0%, transparent 70%);
+            animation: pulse 4s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 0.5; }
+            50% { transform: scale(1.15); opacity: 0.8; }
+        }
+
+        .hero-book-img {
+            width: 320px;
+            max-width: 100%;
+            border-radius: 12px;
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.6), 0 0 50px rgba(212, 168, 67, 0.2);
+            position: relative;
+            z-index: 1;
+            transition: transform 0.5s ease;
+        }
+
+        .hero-book-img:hover {
+            transform: rotateY(-8deg) rotateX(3deg) scale(1.03);
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Sections */
+        .section {
+            padding: 6rem 2rem;
+            position: relative;
+        }
+
+        .section-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-label {
+            font-size: 0.8rem;
+            color: #D4A843;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            font-weight: 600;
+            margin-bottom: 0.8rem;
+            display: block;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: 700;
+            color: #FFFFFF;
+        }
+
+        .section-title .yellow {
+            color: #D4A843;
+        }
+
+        .section-description {
+            color: rgba(255, 255, 255, 0.6);
+            max-width: 600px;
+            margin: 0 auto;
+            font-size: 1.05rem;
+            line-height: 1.8;
+        }
+
+        /* White section */
+        .section-white {
+            background: #FFFFFF;
+        }
+
+        .section-white .section-title {
+            color: #0D0D0D;
+        }
+
+        .section-white .section-description {
+            color: #505050;
+        }
+
+        .section-white .section-label {
+            color: #B07C10;
+        }
+
+        /* Cards */
+        .about-card {
+            background: #1A1A1A;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 16px;
+            padding: 2.5rem 2rem;
+            text-align: center;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .about-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: #D4A843;
+            transform: scaleX(0);
+            transition: transform 0.4s ease;
+        }
+
+        .about-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .about-card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(212, 168, 67, 0.2);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        /* White cards */
+        .about-card-white {
+            background: #F8F8F8;
+            border: 1px solid #E0E0E0;
+            border-radius: 16px;
+            padding: 2.5rem 2rem;
+            text-align: center;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .about-card-white::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: #D4A843;
+            transform: scaleX(0);
+            transition: transform 0.4s ease;
+        }
+
+        .about-card-white:hover::before {
+            transform: scaleX(1);
+        }
+
+        .about-card-white:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+            border-color: rgba(212, 168, 67, 0.3);
+        }
+
+        /* Testimonial */
+        .testimonial-card {
+            background: #FFFFFF;
+            border: 1px solid #E8E8E8;
+            border-radius: 16px;
+            padding: 2rem;
+            transition: all 0.4s ease;
+        }
+
+        .testimonial-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.06);
+            border-color: rgba(212, 168, 67, 0.3);
+        }
+
+        /* Podcast */
+        .podcast-section {
+            background: #1A1A1A;
+        }
+
+        .episode-card {
+            background: #0D0D0D;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 12px;
+            padding: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 1.2rem;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .episode-card:hover {
+            border-color: rgba(212, 168, 67, 0.3);
+            transform: translateX(5px);
+            box-shadow: 0 5px 20px rgba(212, 168, 67, 0.08);
+        }
+
+        /* Contact */
+        .contact-section {
+            background: #FFFFFF;
+        }
+
+        .contact-section .section-title {
+            color: #0D0D0D;
+        }
+
+        .contact-section .section-description {
+            color: #505050;
+        }
+
+        .contact-section .section-label {
+            color: #B07C10;
+        }
+
+        /* Buttons */
+        .btn-yellow {
+            background: #D4A843;
+            color: #0D0D0D;
+            padding: 0.85rem 2rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.3s ease;
+            letter-spacing: 0.5px;
+        }
+
+        .btn-yellow:hover {
+            background: #C49A2A;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(212, 168, 67, 0.3);
+            color: #0D0D0D;
+        }
+
+        .btn-outline-white {
+            background: transparent;
+            color: #FFFFFF;
+            padding: 0.85rem 2rem;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .btn-outline-white:hover {
+            border-color: #D4A843;
+            color: #D4A843;
+            transform: translateY(-3px);
+        }
+
+        .btn-outline-dark {
+            background: transparent;
+            color: #0D0D0D;
+            padding: 0.85rem 2rem;
+            border: 2px solid #0D0D0D;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .btn-outline-dark:hover {
+            background: #0D0D0D;
+            color: #FFFFFF;
+            transform: translateY(-3px);
+        }
+
+        /* Reveal */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Form */
+        .form-input-white {
+            background: #F5F5F5;
+            border: 1px solid #E0E0E0;
+            border-radius: 10px;
+            padding: 0.9rem 1.2rem;
+            color: #0D0D0D;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.95rem;
+            transition: border-color 0.3s ease;
+            outline: none;
+            width: 100%;
+        }
+
+        .form-input-white:focus {
+            border-color: #D4A843;
+            box-shadow: 0 0 0 3px rgba(212, 168, 67, 0.15);
+        }
+
+        .form-input-white::placeholder {
+            color: #B0B0B0;
+        }
+
+        .form-label-dark {
+            font-size: 0.85rem;
+            color: #505050;
+            font-weight: 500;
+            margin-bottom: 0.4rem;
+            display: block;
+        }
+
+        .form-select-white {
+            background: #F5F5F5;
+            border: 1px solid #E0E0E0;
+            border-radius: 10px;
+            padding: 0.9rem 1.2rem;
+            color: #0D0D0D;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.95rem;
+            transition: border-color 0.3s ease;
+            outline: none;
+            width: 100%;
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23505050' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 1rem center;
+        }
+
+        .form-select-white:focus {
+            border-color: #D4A843;
+            box-shadow: 0 0 0 3px rgba(212, 168, 67, 0.15);
+        }
+
+        .form-textarea-white {
+            background: #F5F5F5;
+            border: 1px solid #E0E0E0;
+            border-radius: 10px;
+            padding: 0.9rem 1.2rem;
+            color: #0D0D0D;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.95rem;
+            transition: border-color 0.3s ease;
+            outline: none;
+            width: 100%;
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .form-textarea-white:focus {
+            border-color: #D4A843;
+            box-shadow: 0 0 0 3px rgba(212, 168, 67, 0.15);
+        }
+
+        .form-textarea-white::placeholder {
+            color: #B0B0B0;
+        }
+
+        /* Platform buttons */
+        .platform-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.8rem 1.5rem;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 12px;
+            color: #FFFFFF;
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            background: #0D0D0D;
+        }
+
+        .platform-btn:hover {
+            border-color: #D4A843;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.4);
+        }
+
+        /* Social links */
+        .social-link {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: #F0F0F0;
+            border: 1px solid #E0E0E0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #0D0D0D;
+            text-decoration: none;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+        }
+
+        .social-link:hover {
+            background: #D4A843;
+            border-color: #D4A843;
+            transform: translateY(-3px);
+            color: #0D0D0D;
+        }
+
+        /* Footer */
+        .footer {
+            background: #080808;
+            padding: 2.5rem 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        /* Badge */
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.4rem 1.2rem;
+            border: 1px solid #D4A843;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            color: #D4A843;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 1.5rem;
+            font-weight: 500;
+        }
+
+        /* Mobile menu */
+        .mobile-menu {
+            position: fixed;
+            top: 0;
+            right: -100%;
+            width: 80%;
+            max-width: 350px;
+            height: 100vh;
+            background: #0D0D0D;
+            backdrop-filter: blur(20px);
+            flex-direction: column;
+            justify-content: center;
+            padding: 2rem;
+            transition: right 0.4s ease;
+            gap: 1.5rem;
+            z-index: 999;
+            display: none;
+        }
+
+        .mobile-menu.open {
+            right: 0;
+            display: flex;
+        }
+
+        .mobile-menu a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            font-size: 1.2rem;
+            font-weight: 500;
+            padding: 0.5rem 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+            transition: color 0.3s ease;
+        }
+
+        .mobile-menu a:hover {
+            color: #D4A843;
+        }
+
+        /* Responsive */
+        @media (max-width: 968px) {
+            .hero-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+                gap: 3rem;
+            }
+
+            .hero-subtitle {
+                margin: 0 auto 2rem;
+            }
+
+            .hero-buttons {
+                justify-content: center;
+            }
+
+            .hero-image-wrapper {
+                order: -1;
+            }
+
+            .hero-book-img {
+                width: 250px;
+            }
+
+            .about-grid {
+                grid-template-columns: 1fr;
+                max-width: 500px;
+                margin: 0 auto;
+            }
+
+            .sales-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .sales-image {
+                order: -1;
+            }
+
+            .sales-features li {
+                justify-content: center;
+            }
+
+            .sales-cta {
+                justify-content: center;
+            }
+
+            .testimonials-grid {
+                grid-template-columns: 1fr;
+                max-width: 500px;
+                margin: 0 auto;
+            }
+
+            .podcast-content {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .hamburger {
+                display: flex;
+            }
+
+            .mobile-menu {
+                display: flex;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .newsletter-form {
+                flex-direction: column;
+            }
+
+            .footer-container {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .podcast-episodes .episode-duration {
+                display: none;
+            }
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #0D0D0D;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #D4A843;
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #C49A2A;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar-custom" id="navbar">
+        <div class="navbar-container">
+            <a href="#inicio" class="nav-logo">Morir para Vivir</a>
+            <ul class="nav-links">
+                <li><a href="#inicio">Inicio</a></li>
+                <li><a href="#sobre">Sobre el Libro</a></li>
+                <li><a href="#comprar">Comprar</a></li>
+                <li><a href="#podcast">Podcast</a></li>
+                <li><a href="#contacto">Contacto</a></li>
+                <li><a href="#comprar" class="btn btn-yellow" style="padding: 0.55rem 1.5rem; font-size: 0.85rem;"> Obtener Libro</a></li>
+            </ul>
+            <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <div class="mobile-menu" id="mobileMenu">
+        <a href="#inicio" onclick="closeMenu()">Inicio</a>
+        <a href="#sobre" onclick="closeMenu()">Sobre el Libro</a>
+        <a href="#comprar" onclick="closeMenu()">Comprar</a>
+        <a href="#podcast" onclick="closeMenu()">Podcast</a>
+        <a href="#contacto" onclick="closeMenu()">Contacto</a>
+        <a href="#comprar" onclick="closeMenu()" style="color: #D4A843; border: none; font-weight: 600;">📖 Obtener Libro</a>
+    </div>
+
+    <div class="nav-overlay" id="navOverlay" onclick="closeMenu()"></div>
+
+    <!-- HERO SECTION -->
+    <section class="hero" id="inicio">
+        <div class="hero-particles" id="particles"></div>
+        <div class="hero-content">
+            <div class="hero-text">
+                <div class="hero-badge">✨ Nuevo Lanzamiento 2026</div>
+                <h1 class="hero-title">
+                    <span class="yellow">Morir</span> <span class="white-text">para</span> <span class="yellow">Vivir</span>
+                </h1>
+                <p class="hero-subtitle">
+                    Un viaje transformador hacia tu mejor versión. Descubre cómo soltar lo que te limita 
+                    para renacer con fuerza, propósito y una vida plena.
+                </p>
+                <div class="hero-buttons">
+                    <a href="#comprar" class="btn-yellow">📖 Comprar Ahora</a>
+                    <a href="#podcast" class="btn-outline-white">🎧 Escuchar Podcast</a>
+                </div>
+            </div>
+            <div class="hero-image-wrapper">
+                <img src="https://image.qwenlm.ai/public_source/a53f9437-efdf-4b73-b302-4c1abba9c8c3/1720dee85-11b8-44b2-a631-fa3307d7955e.png" alt="Portada del libro Morir para Vivir" class="hero-book-img">
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT SECTION - Dark -->
+    <section class="section" id="sobre" style="background: #121212;">
+        <div class="section-container">
+            <div class="section-header reveal">
+                <span class="section-label">Sobre el Libro</span>
+                <h2 class="section-title">¿Por qué <span class="yellow">Morir para Vivir</span>?</h2>
+                <div style="width: 60px; height: 3px; background: #D4A843; margin: 1.5rem auto; border-radius: 2px;"></div>
+                <p class="section-description">
+                    Este no es un libro de autoayuda más. Es una guía práctica y profunda que te acompaña 
+                    en el proceso de transformación personal que todos necesitamos.
+                </p>
+            </div>
+            <div class="about-grid" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem;">
+                <div class="about-card reveal">
+                    <span style="font-size: 2.5rem; display: block; margin-bottom: 1.2rem;">🦋</span>
+                    <h3 style="font-family: 'Playfair Display', serif; font-size: 1.3rem; margin-bottom: 0.8rem; color: #FFFFFF;">Transformación Real</h3>
+                    <p style="color: rgba(255,255,255,0.6); font-size: 0.95rem; line-height: 1.7;">
+                        Aprende a identificar y soltar las creencias limitantes, los miedos y los patrones 
+                        que te impiden avanzar hacia la vida que mereces.
+                    </p>
+                </div>
+                <div class="about-card reveal">
+                    <span style="font-size: 2.5rem; display: block; margin-bottom: 1.2rem;">🔥</span>
+                    <h3 style="font-family: 'Playfair Display', serif; font-size: 1.3rem; margin-bottom: 0.8rem; color: #FFFFFF;">Coaching Práctico</h3>
+                    <p style="color: rgba(255,255,255,0.6); font-size: 0.95rem; line-height: 1.7;">
+                        Cada capítulo incluye ejercicios prácticos, reflexiones guiadas y herramientas 
+                        de coaching que puedes aplicar desde el primer día.
+                    </p>
+                </div>
+                <div class="about-card reveal">
+                    <span style="font-size: 2.5rem; display: block; margin-bottom: 1.2rem;">💡</span>
+                    <h3 style="font-family: 'Playfair Display', serif; font-size: 1.3rem; margin-bottom: 0.8rem; color: #FFFFFF;">Propósito de Vida</h3>
+                    <p style="color: rgba(255,255,255,0.6); font-size: 0.95rem; line-height: 1.7;">
+                        Descubre tu verdadera esencia, conecta con tu propósito y construye una vida 
+                        alineada con tus valores más profundos.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- BOOK SALES SECTION - White -->
+    <section class="section" id="comprar" style="background: #FFFFFF;">
+        <div class="section-container">
+            <div class="section-header reveal">
+                <span class="section-label" style="color: #B07C10;">Adquiere tu Copia</span>
+                <h2 class="section-title" style="color: #0D0D0D;">Comienza tu <span class="yellow">Transformación</span> Hoy</h2>
+                <div style="width: 60px; height: 3px; background: #D4A843; margin: 1.5rem auto; border-radius: 2px;"></div>
+            </div>
+            <div class="sales-content" style="display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center;">
+                <div class="sales-image reveal" style="display: flex; justify-content: center;">
+                    <img src="https://image.qwenlm.ai/public_source/a53f9437-efdf-4b73-b302-4c1abba9c8c3/1720dee85-11b8-44b2-a631-fa3307d7955e.png" alt="Libro Morir para Vivir" class="sales-book-img" style="width: 300px; max-width: 100%; border-radius: 12px; box-shadow: 0 25px 50px rgba(0,0,0,0.15); transition: transform 0.5s ease;">
+                </div>
+                <div class="sales-info reveal">
+                    <h2 style="font-family: 'Playfair Display', serif; font-size: 2.5rem; color: #0D0D0D; margin-bottom: 1rem;">Morir para Vivir</h2>
+                    <p style="color: #505050; margin-bottom: 1rem; line-height: 1.7; font-size: 1.05rem;">
+                        Tu guía definitiva de coaching motivacional. Un libro que cambiará tu perspectiva 
+                        sobre la vida, la muerte del ego y el renacimiento del ser auténtico.
+                    </p>
+                    <div style="display: flex; align-items: baseline; gap: 0.5rem; margin-bottom: 1.5rem;">
+                        <span style="font-size: 2.5rem; font-weight: 700; color: #D4A843;">$19.99</span>
+                        <span style="font-size: 1.2rem; color: #B0B0B0; text-decoration: line-through;">$29.99</span>
+                    </div>
+                    <ul style="list-style: none; margin-bottom: 2rem;">
+                        <li style="padding: 0.5rem 0; color: #505050; display: flex; align-items: center; gap: 0.8rem; font-size: 0.95rem;"><span style="color: #D4A843; font-weight: bold; font-size: 1.1rem;">✓</span> 280 páginas de contenido transformador</li>
+                        <li style="padding: 0.5rem 0; color: #505050; display: flex; align-items: center; gap: 0.8rem; font-size: 0.95rem;"><span style="color: #D4A843; font-weight: bold; font-size: 1.1rem;">✓</span> Ejercicios prácticos en cada capítulo</li>
+                        <li style="padding: 0.5rem 0; color: #505050; display: flex; align-items: center; gap: 0.8rem; font-size: 0.95rem;"><span style="color: #D4A843; font-weight: bold; font-size: 1.1rem;">✓</span> Disponible en formato físico y digital</li>
+                        <li style="padding: 0.5rem 0; color: #505050; display: flex; align-items: center; gap: 0.8rem; font-size: 0.95rem;"><span style="color: #D4A843; font-weight: bold; font-size: 1.1rem;">✓</span> Envío gratis a todo el país</li>
+                        <li style="padding: 0.5rem 0; color: #505050; display: flex; align-items: center; gap: 0.8rem; font-size: 0.95rem;"><span style="color: #D4A843; font-weight: bold; font-size: 1.1rem;">✓</span> Acceso exclusivo a comunidad online</li>
+                        <li style="padding: 0.5rem 0; color: #505050; display: flex; align-items: center; gap: 0.8rem; font-size: 0.95rem;"><span style="color: #D4A843; font-weight: bold; font-size: 1.1rem;">✓</span> Garantía de satisfacción 30 días</li>
+                    </ul>
+                    <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+                        <a href="#" class="btn-yellow">🛒 Comprar en la Web</a>
+                        <a href="#" style="background: #FF9900; color: #000; padding: 0.85rem 2rem; border: none; border-radius: 50px; font-size: 1rem; font-weight: 600; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 0.5rem; transition: all 0.3s ease;">📦 Comprar en Amazon</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TESTIMONIALS - White -->
+    <section class="section" style="background: #F8F8F8;">
+        <div class="section-container">
+            <div class="section-header reveal">
+                <span class="section-label" style="color: #B07C10;">Testimonios</span>
+                <h2 class="section-title" style="color: #0D0D0D;">Lo que Dicen los <span class="yellow">Lectores</span></h2>
+                <div style="width: 60px; height: 3px; background: #D4A843; margin: 1.5rem auto; border-radius: 2px;"></div>
+            </div>
+            <div class="testimonials-grid" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem;">
+                <div class="testimonial-card reveal">
+                    <div style="color: #D4A843; font-size: 1rem; margin-bottom: 1rem; letter-spacing: 2px;">★★★★★</div>
+                    <p style="color: #505050; font-size: 0.95rem; line-height: 1.7; margin-bottom: 1.5rem; font-style: italic;">
+                        "Este libro me cambió la vida. Literalmente me ayudó a soltar miedos que cargaba 
+                        desde hace años. Cada capítulo es una experiencia transformadora."
+                    </p>
+                    <div style="display: flex; align-items: center; gap: 0.8rem;">
+                        <div style="width: 45px; height: 45px; border-radius: 50%; background: #D4A843; display: flex; align-items: center; justify-content: center; font-weight: 700; color: #0D0D0D; font-size: 1rem;">MC</div>
+                        <div>
+                            <div style="font-weight: 600; font-size: 0.95rem; color: #0D0D0D;">María Castillo</div>
+                            <div style="font-size: 0.8rem; color: #808080;">Coach de vida</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card reveal">
+                    <div style="color: #D4A843; font-size: 1rem; margin-bottom: 1rem; letter-spacing: 2px;">★★★★★</div>
+                    <p style="color: #505050; font-size: 0.95rem; line-height: 1.7; margin-bottom: 1.5rem; font-style: italic;">
+                        "Nunca había leído un libro de autoayuda tan práctico y profundo. Los ejercicios 
+                        son increíbles y los resultados se sienten desde la primera semana."
+                    </p>
+                    <div style="display: flex; align-items: center; gap: 0.8rem;">
+                        <div style="width: 45px; height: 45px; border-radius: 50%; background: #D4A843; display: flex; align-items: center; justify-content: center; font-weight: 700; color: #0D0D0D; font-size: 1rem;">RL</div>
+                        <div>
+                            <div style="font-weight: 600; font-size: 0.95rem; color: #0D0D0D;">Roberto López</div>
+                            <div style="font-size: 0.8rem; color: #808080;">Emprendedor</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card reveal">
+                    <div style="color: #D4A843; font-size: 1rem; margin-bottom: 1rem; letter-spacing: 2px;">★★★★★</div>
+                    <p style="color: #505050; font-size: 0.95rem; line-height: 1.7; margin-bottom: 1.5rem; font-style: italic;">
+                        "Morir para Vivir no es un libro, es un antes y un después. Lo recomiendo a 
+                        cualquiera que sienta que está estancado en su vida."
+                    </p>
+                    <div style="display: flex; align-items: center; gap: 0.8rem;">
+                        <div style="width: 45px; height: 45px; border-radius: 50%; background: #D4A843; display: flex; align-items: center; justify-content: center; font-weight: 700; color: #0D0D0D; font-size: 1rem;">AS</div>
+                        <div>
+                            <div style="font-weight: 600; font-size: 0.95rem; color: #0D0D0D;">Ana Sánchez</div>
+                            <div style="font-size: 0.8rem; color: #808080;">Psicóloga</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PODCAST SECTION - Dark -->
+    <section class="section podcast-section" id="podcast">
+        <div class="section-container">
+            <div class="section-header reveal">
+                <span class="section-label">🎙️ Podcast</span>
+                <h2 class="section-title">Morir para <span class="yellow">Vivir</span> Podcast</h2>
+                <div style="width: 60px; height: 3px; background: #D4A843; margin: 1.5rem auto; border-radius: 2px;"></div>
+                <p class="section-description">
+                    Conversaciones profundas sobre transformación personal, coaching motivacional 
+                    y el arte de renacer cada día.
+                </p>
+            </div>
+            <div class="podcast-content" style="display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center;">
+                <div class="podcast-info reveal">
+                    <h2 style="font-family: 'Playfair Display', serif; font-size: 2.5rem; color: #FFFFFF; margin-bottom: 1rem;">
+                        Escucha, Aprende, <em style="color: #D4A843;">Transforma</em>
+                    </h2>
+                    <p style="color: rgba(255,255,255,0.6); font-size: 1.05rem; line-height: 1.8; margin-bottom: 1.5rem;">
+                        Cada episodio es una invitación a reflexionar sobre tu vida, tus miedos y tus sueños. 
+                        Conversaciones con expertos en desarrollo personal, coaching y crecimiento humano 
+                        que te inspirarán a dar el salto que necesitas.
+                    </p>
+                    <p style="color: rgba(255,255,255,0.6); font-size: 1.05rem; line-height: 1.8; margin-bottom: 2rem;">
+                        Nuevos episodios cada semana. ¡Suscríbete en tu plataforma favorita!
+                    </p>
+                    <div style="display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 2rem;">
+                        <a href="#" class="platform-btn">
+                            <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></svg>
+                            Spotify
+                        </a>
+                        <a href="#" class="platform-btn">
+                            <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20"><path d="M12 0C5.376 0 0 5.376 0 12s5.376 12 12 12 12-5.376 12-12S18.624 0 12 0zm0 19.104c-3.924 0-7.104-3.18-7.104-7.104S8.076 4.896 12 4.896s7.104 3.18 7.104 7.104-3.18 7.104-7.104 7.104zm0-13.332c-3.432 0-6.228 2.796-6.228 6.228S8.568 18.228 12 18.228s6.228-2.796 6.228-6.228S15.432 5.772 12 5.772zM12 14.04c-1.128 0-2.04-.912-2.04-2.04s.912-2.04 2.04-2.04 2.04.912 2.04 2.04-.912 2.04-2.04 2.04z"/></svg>
+                            Apple Podcasts
+                        </a>
+                        <a href="#" class="platform-btn">
+                            <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20"><path d="M21.803 6.434c.194.747.317 1.53.317 2.34 0 3.87-3.24 7.004-7.222 7.004-1.724 0-3.306-.58-4.56-1.554l-4.764 2.336c-.246.12-.456-.09-.456-.36V14.21C3.24 12.46 2 10.57 2 8.412 2 5.226 4.692 2.634 8.012 2.634c1.128 0 2.184.306 3.096.834C11.58 2.016 12.696 1.2 14 1.2c1.644 0 2.976 1.278 2.976 2.856 0 .246-.036.486-.09.72C19.194 5.58 20.886 7.8 21.803 6.434z"/></svg>
+                            Google Podcasts
+                        </a>
+                    </div>
+                </div>
+                <div class="podcast-episodes reveal" style="display: flex; flex-direction: column; gap: 1rem;">
+                    <div class="episode-card">
+                        <div style="width: 50px; height: 50px; min-width: 50px; border-radius: 50%; background: #D4A843; display: flex; align-items: center; justify-content: center; color: #0D0D0D; font-size: 1.2rem; transition: transform 0.3s ease;">▶</div>
+                        <div>
+                            <h4 style="font-size: 1rem; margin-bottom: 0.3rem; font-weight: 600; color: #FFFFFF;">Ep. 1 — El Arte de Soltar</h4>
+                            <p style="font-size: 0.85rem; color: rgba(255,255,255,0.5); margin-bottom: 0;">Cómo dejar ir lo que ya no te sirve</p>
+                        </div>
+                        <span style="margin-left: auto; color: #D4A843; font-size: 0.85rem; font-weight: 500; white-space: nowrap;">42 min</span>
+                    </div>
+                    <div class="episode-card">
+                        <div style="width: 50px; height: 50px; min-width: 50px; border-radius: 50%; background: #D4A843; display: flex; align-items: center; justify-content: center; color: #0D0D0D; font-size: 1.2rem;">▶</div>
+                        <div>
+                            <h4 style="font-size: 1rem; margin-bottom: 0.3rem; font-weight: 600; color: #FFFFFF;">Ep. 2 — Miedos que Transforman</h4>
+                            <p style="font-size: 0.85rem; color: rgba(255,255,255,0.5); margin-bottom: 0;">Usa tus miedos como combustible</p>
+                        </div>
+                        <span style="margin-left: auto; color: #D4A843; font-size: 0.85rem; font-weight: 500; white-space: nowrap;">38 min</span>
+                    </div>
+                    <div class="episode-card">
+                        <div style="width: 50px; height: 50px; min-width: 50px; border-radius: 50%; background: #D4A843; display: flex; align-items: center; justify-content: center; color: #0D0D0D; font-size: 1.2rem;">▶</div>
+                        <div>
+                            <h4 style="font-size: 1rem; margin-bottom: 0.3rem; font-weight: 600; color: #FFFFFF;">Ep. 3 — Renacer con Propósito</h4>
+                            <p style="font-size: 0.85rem; color: rgba(255,255,255,0.5); margin-bottom: 0;">Encuentra tu razón de ser</p>
+                        </div>
+                        <span style="margin-left: auto; color: #D4A843; font-size: 0.85rem; font-weight: 500; white-space: nowrap;">45 min</span>
+                    </div>
+                    <div class="episode-card">
+                        <div style="width: 50px; height: 50px; min-width: 50px; border-radius: 50%; background: #D4A843; display: flex; align-items: center; justify-content: center; color: #0D0D0D; font-size: 1.2rem;">▶</div>
+                        <div>
+                            <h4 style="font-size: 1rem; margin-bottom: 0.3rem; font-weight: 600; color: #FFFFFF;">Ep. 4 — La Muerte del Ego</h4>
+                            <p style="font-size: 0.85rem; color: rgba(255,255,255,0.5); margin-bottom: 0;">Identidad, ego y auténtico yo</p>
+                        </div>
+                        <span style="margin-left: auto; color: #D4A843; font-size: 0.85rem; font-weight: 500; white-space: nowrap;">50 min</span>
+                    </div>
+                    <div class="episode-card">
+                        <div style="width: 50px; height: 50px; min-width: 50px; border-radius: 50%; background: #D4A843; display: flex; align-items: center; justify-content: center; color: #0D0D0D; font-size: 1.2rem;">▶</div>
+                        <div>
+                            <h4 style="font-size: 1rem; margin-bottom: 0.3rem; font-weight: 600; color: #FFFFFF;">Ep. 5 — Volver a Vivir</h4>
+                            <p style="font-size: 0.85rem; color: rgba(255,255,255,0.5); margin-bottom: 0;">Tu primera semana de transformación</p>
+                        </div>
+                        <span style="margin-left: auto; color: #D4A843; font-size: 0.85rem; font-weight: 500; white-space: nowrap;">47 min</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT SECTION - White -->
+    <section class="section contact-section" id="contacto">
+        <div class="section-container">
+            <div class="section-header reveal">
+                <span class="section-label" style="color: #B07C10;">Contacto</span>
+                <h2 class="section-title">Hablemos</h2>
+                <div style="width: 60px; height: 3px; background: #D4A843; margin: 1.5rem auto; border-radius: 2px;"></div>
+                <p class="section-description">
+                    ¿Tienes preguntas sobre el libro, quieres colaborar o necesitas coaching personalizado? 
+                    Estamos aquí para ti.
+                </p>
+            </div>
+            <div class="contact-grid" style="display: grid; grid-template-columns: 1fr 1fr; gap: 4rem;">
+                <div class="contact-info reveal">
+                    <h2 style="font-family: 'Playfair Display', serif; font-size: 2.5rem; color: #0D0D0D; margin-bottom: 1rem;">
+                        Conecta con <em style="color: #D4A843;">Nosotros</em>
+                    </h2>
+                    <p style="color: #505050; font-size: 1.05rem; line-height: 1.8; margin-bottom: 2rem;">
+                        Ya sea para consultas sobre el libro, invitaciones a eventos, colaboraciones 
+                        o sesiones de coaching, nos encantaría escucharte.
+                    </p>
+                    <div style="display: flex; flex-direction: column; gap: 1.5rem;">
+                        <div style="display: flex; align-items: center; gap: 1rem;">
+                            <div style="width: 50px; height: 50px; min-width: 50px; border-radius: 12px; background: #F0F0F0; border: 1px solid #E0E0E0; display: flex; align-items: center; justify-content: center; font-size: 1.3rem;">📧</div>
+                            <div>
+                                <div style="font-size: 0.8rem; color: #808080; text-transform: uppercase; letter-spacing: 1px;">Email</div>
+                                <div style="font-weight: 500; font-size: 1rem; color: #0D0D0D;">hola@morirparavivir.com</div>
+                            </div>
+                        </div>
+                        <div style="display: flex; align-items: center; gap: 1rem;">
+                            <div style="width: 50px; height: 50px; min-width: 50px; border-radius: 12px; background: #F0F0F0; border: 1px solid #E0E0E0; display: flex; align-items: center; justify-content: center; font-size: 1.3rem;">📱</div>
+                            <div>
+                                <div style="font-size: 0.8rem; color: #808080; text-transform: uppercase; letter-spacing: 1px;">WhatsApp</div>
+                                <div style="font-weight: 500; font-size: 1rem; color: #0D0D0D;">+52 555 123 4567</div>
+                            </div>
+                        </div>
+                        <div style="display: flex; align-items: center; gap: 1rem;">
+                            <div style="width: 50px; height: 50px; min-width: 50px; border-radius: 12px; background: #F0F0F0; border: 1px solid #E0E0E0; display: flex; align-items: center; justify-content: center; font-size: 1.3rem;">📍</div>
+                            <div>
+                                <div style="font-size: 0.8rem; color: #808080; text-transform: uppercase; letter-spacing: 1px;">Ubicación</div>
+                                <div style="font-weight: 500; font-size: 1rem; color: #0D0D0D;">Ciudad de México, México</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div style="display: flex; gap: 1rem; margin-top: 2rem;">
+                        <a href="#" class="social-link" title="Instagram">📷</a>
+                        <a href="#" class="social-link" title="Facebook">📘</a>
+                        <a href="#" class="social-link" title="YouTube">▶️</a>
+                        <a href="#" class="social-link" title="TikTok">🎵</a>
+                    </div>
+                </div>
+                <div class="contact-form-wrapper reveal" style="background: #F8F8F8; border: 1px solid #E8E8E8; border-radius: 20px; padding: 2.5rem;">
+                    <form class="contact-form" id="contactForm" onsubmit="handleSubmit(event)" style="display: flex; flex-direction: column; gap: 1.2rem;">
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem;">
+                            <div>
+                                <label class="form-label-dark" for="name">Nombre</label>
+                                <input type="text" id="name" class="form-input-white" placeholder="Tu nombre" required>
+                            </div>
+                            <div>
+                                <label class="form-label-dark" for="email">Email</label>
+                                <input type="email" id="email" class="form-input-white" placeholder="tu@email.com" required>
+                            </div>
+                        </div>
+                        <div>
+                            <label class="form-label-dark" for="subject">Asunto</label>
+                            <select id="subject" class="form-select-white" required>
+                                <option value="" disabled selected>Selecciona un tema</option>
+                                <option value="libro">Consulta sobre el libro</option>
+                                <option value="coaching">Coaching personalizado</option>
+                                <option value="podcast">Podcast</option>
+                                <option value="colaboracion">Colaboración / Eventos</option>
+                                <option value="otro">Otro</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="form-label-dark" for="message">Mensaje</label>
+                            <textarea id="message" class="form-textarea-white" placeholder="Cuéntanos en qué podemos ayudarte..." required></textarea>
+                        </div>
+                        <button type="submit" class="btn-yellow" style="justify-content: center; margin-top: 0.5rem;">
+                            ✉️ Enviar Mensaje
+                        </button>
+                    </form>
+                    <div class="form-success" id="formSuccess" style="display: none; text-align: center; padding: 2rem;">
+                        <div style="font-size: 3rem; margin-bottom: 1rem;">✅</div>
+                        <h3 style="font-family: 'Playfair Display', serif; font-size: 1.5rem; color: #0D0D0D; margin-bottom: 0.5rem;">¡Mensaje Enviado!</h3>
+                        <p style="color: #505050;">Gracias por contactarnos. Te responderemos lo antes posible.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- NEWSLETTER - Dark -->
+    <section class="section" style="background: #0D0D0D; padding: 4rem 2rem;">
+        <div class="newsletter-container" style="max-width: 700px; margin: 0 auto; text-align: center;">
+            <h3 style="font-family: 'Playfair Display', serif; font-size: 2rem; color: #FFFFFF; margin-bottom: 0.8rem;">
+                Únete a la <em style="color: #D4A843;">Comunidad</em>
+            </h3>
+            <p style="color: rgba(255,255,255,0.6); margin-bottom: 1.5rem;">
+                Recibe contenido exclusivo, meditaciones guiadas y noticias sobre el libro directamente en tu correo.
+            </p>
+            <form class="newsletter-form" onsubmit="handleNewsletter(event)" style="display: flex; gap: 0.8rem; max-width: 500px; margin: 0 auto;">
+                <input type="email" placeholder="Tu correo electrónico" required style="flex: 1; background: #1A1A1A; border: 1px solid rgba(255,255,255,0.1); border-radius: 50px; padding: 0.9rem 1.5rem; color: #FFFFFF; font-family: 'Inter', sans-serif; font-size: 0.95rem; outline: none; transition: border-color 0.3s ease;">
+                <button type="submit" class="btn-yellow">Suscribirme</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- FOOTER - Dark -->
+    <footer class="footer">
+        <div style="max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1.5rem;">
+            <div style="font-family: 'Playfair Display', serif; font-size: 1.3rem; font-weight: 700; color: #D4A843;">Morir para Vivir</div>
+            <p style="color: rgba(255,255,255,0.4); font-size: 0.85rem;">© 2026 Morir para Vivir. Todos los derechos reservados.</p>
+            <div style="display: flex; gap: 1.5rem;">
+                <a href="#" style="color: rgba(255,255,255,0.4); text-decoration: none; font-size: 0.85rem; transition: color 0.3s ease;">Privacidad</a>
+                <a href="#" style="color: rgba(255,255,255,0.4); text-decoration: none; font-size: 0.85rem; transition: color 0.3s ease;">Términos</a>
+                <a href="#contacto" style="color: rgba(255,255,255,0.4); text-decoration: none; font-size: 0.85rem; transition: color 0.3s ease;">Contacto</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // ===== NAVBAR SCROLL =====
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // ===== MOBILE MENU =====
+        const hamburger = document.getElementById('hamburger');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const navOverlay = document.getElementById('navOverlay');
+
+        function toggleMenu() {
+            hamburger.classList.toggle('active');
+            mobileMenu.classList.toggle('open');
+            navOverlay.classList.toggle('show');
+            document.body.style.overflow = mobileMenu.classList.contains('open') ? 'hidden' : '';
+        }
+
+        function closeMenu() {
+            hamburger.classList.remove('active');
+            mobileMenu.classList.remove('open');
+            navOverlay.classList.remove('show');
+            document.body.style.overflow = '';
+        }
+
+        // ===== PARTICLES =====
+        const particlesContainer = document.getElementById('particles');
+        for (let i = 0; i < 30; i++) {
+            const particle = document.createElement('div');
+            particle.classList.add('particle');
+            particle.style.left = Math.random() * 100 + '%';
+            particle.style.animationDelay = Math.random() * 8 + 's';
+            particle.style.animationDuration = (6 + Math.random() * 6) + 's';
+            particle.style.width = (2 + Math.random() * 3) + 'px';
+            particle.style.height = particle.style.width;
+            particlesContainer.appendChild(particle);
+        }
+
+        // ===== SCROLL REVEAL =====
+        const revealElements = document.querySelectorAll('.reveal');
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+        revealElements.forEach(el => revealObserver.observe(el));
+
+        // ===== CONTACT FORM =====
+        function handleSubmit(e) {
+            e.preventDefault();
+            const form = document.getElementById('contactForm');
+            const success = document.getElementById('formSuccess');
+            form.style.display = 'none';
+            success.style.display = 'block';
+            success.style.animation = 'fadeInUp 0.5s ease';
+            setTimeout(() => {
+                form.style.display = 'flex';
+                success.style.display = 'none';
+                form.reset();
+            }, 4000);
+        }
+
+        // ===== NEWSLETTER =====
+        function handleNewsletter(e) {
+            e.preventDefault();
+            const input = e.target.querySelector('input');
+            const btn = e.target.querySelector('button');
+            const originalText = btn.textContent;
+            btn.textContent = '¡Suscrito! ✓';
+            btn.style.background = '#27ae60';
+            input.value = '';
+            setTimeout(() => {
+                btn.textContent = originalText;
+                btn.style.background = '';
+            }, 3000);
+        }
+
+        // ===== SMOOTH SCROLL =====
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        // ===== PODCAST EPISODE CLICK =====
+        document.querySelectorAll('.episode-card').forEach(card => {
+            card.addEventListener('click', () => {
+                const title = card.querySelector('h4').textContent;
+                alert('🎧 Redirigiendo a: ' + title + '\n\n(Conecta aquí tu plataforma de podcast preferida)');
+            });
+        });
+
+        // ===== RESPONSIVE GRID FIX =====
+        function handleResize() {
+            const aboutGrid = document.querySelector('.about-grid');
+            const salesContent = document.querySelector('.sales-content');
+            const testimonialsGrid = document.querySelector('.testimonials-grid');
+            const podcastContent = document.querySelector('.podcast-content');
+            const contactGrid = document.querySelector('.contact-grid');
+
+            if (window.innerWidth <= 968) {
+                if (aboutGrid) { aboutGrid.style.gridTemplateColumns = '1fr'; aboutGrid.style.maxWidth = '500px'; aboutGrid.style.margin = '0 auto'; }
+                if (salesContent) { salesContent.style.gridTemplateColumns = '1fr'; }
+                if (testimonialsGrid) { testimonialsGrid.style.gridTemplateColumns = '1fr'; testimonialsGrid.style.maxWidth = '500px'; testimonialsGrid.style.margin = '0 auto'; }
+                if (podcastContent) { podcastContent.style.gridTemplateColumns = '1fr'; }
+                if (contactGrid) { contactGrid.style.gridTemplateColumns = '1fr'; }
+            } else {
+                if (aboutGrid) { aboutGrid.style.gridTemplateColumns = 'repeat(3, 1fr)'; aboutGrid.style.maxWidth = ''; aboutGrid.style.margin = ''; }
+                if (salesContent) { salesContent.style.gridTemplateColumns = '1fr 1fr'; }
+                if (testimonialsGrid) { testimonialsGrid.style.gridTemplateColumns = 'repeat(3, 1fr)'; testimonialsGrid.style.maxWidth = ''; testimonialsGrid.style.margin = ''; }
+                if (podcastContent) { podcastContent.style.gridTemplateColumns = '1fr 1fr'; }
+                if (contactGrid) { contactGrid.style.gridTemplateColumns = '1fr 1fr'; }
+            }
+        }
+
+        window.addEventListener('resize', handleResize);
+        window.addEventListener('load', handleResize);
+    </script>
+</body>
+</html>
+
